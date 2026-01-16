@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumenia - Unlimited Knowledge</title>
+    <!-- Using Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* =========================================
+           1. CSS VARIABLES & RESET
+           ========================================= */
+        :root {
+            /* Green Palette */
+            --primary-green: #2E7D32;       /* Main Green */
+            --secondary-green: #43A047;     /* Vibrant Green */
+            --light-green: #E8F5E9;         /* Background Light Green */
+            --accent-green: #A5D6A7;        /* Accents */
+            --dark-text: #1B5E20;           /* Very Dark Green */
+            --bg-dark-team: #0a2e12;        /* Specific dark for Team Section */
+            
+            /* Neutral Colors */
+            --white: #ffffff;
+            --off-white: #f9f9f9;
+            --grey: #757575;
+            --black: #333333;
+            
+            /* Effects */
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+            --shadow-lg: 0 8px 24px rgba(46, 125, 50, 0.15);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--black);
+            background-color: var(--off-white);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* =========================================
+           2. HEADER & NAVIGATION
+           ========================================= */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--black);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-green);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--primary-green);
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        /* =========================================
+           3. HERO SECTION
+           ========================================= */
+        .hero {
+            padding: 160px 2rem 100px;
+            background: linear-gradient(135deg, var(--light-green) 0%, #ffffff 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 300px;
+            height: 300px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            opacity: 0.2;
+            filter: blur(50px);
+            z-index: 0;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--grey);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-green);
+            color: var(--white);
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+            border: 2px solid transparent;
+        }
+
+        .btn:hover {
+            background-color: var(--dark-text);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-green);
+            color: var(--primary-green);
+            margin-left: 10px;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-green);
+            color: var(--white);
+        }
+
+        /* =========================================
+           4. SECTIONS COMMON STYLES
+           ========================================= */
+        section {
+            padding: 80px 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: var(--dark-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header .divider {
+            width: 60px;
+            height: 4px;
+            background-color: var(--secondary-green);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* =========================================
+           5. SHOP / COLLECTIONS SECTION
+           ========================================= */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .book-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+            border: 1px solid #eee;
+        }
+
+        .book-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .book-image {
+            height: 350px;
+            width: 100%;
+            object-fit: cover;
+            background-color: #eee;
+        }
+
+        .book-info {
+            padding: 1.5rem;
+        }
+
+        .book-tag {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--secondary-green);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .book-title {
+            font-size: 1.1rem;
+            margin: 0.5rem 0;
+            color: var(--black);
+            font-weight: 700;
+        }
+
+        .book-author {
+            font-size: 0.9rem;
+            color: var(--grey);
+            margin-bottom: 1rem;
+        }
+
+        .book-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .price {
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+        .add-btn {
+            background: var(--light-green);
+            color: var(--primary-green);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .add-btn:hover {
+            background: var(--primary-green);
+            color: var(--white);
+        }
+
+        /* =========================================
+           6. CATEGORIES SECTION (REVISED)
+           ========================================= */
+        .categories-section {
+            background-color: var(--white);
+            padding: 100px 2rem; /* Extra padding for 3D space */
+        }
+
+        .categories-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 3rem;
+        }
+
+        /* Circle Container for 3D Effect */
+        .category-circle {
+            width: 120px;
+            height: 120px;
+            perspective: 1000px; /* Essential for 3D flip */
+            cursor: pointer;
+        }
+
+        .category-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy effect */
+            transform-style: preserve-3d;
+            box-shadow: var(--shadow-md);
+            border-radius: 50%;
+        }
+
+        /* State when flipped (active) */
+        .category-circle.is-flipped .category-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* Common styles for front and back */
+        .category-front, .category-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        /* Front Style */
+        .category-front {
+            background-color: var(--white);
+            color: var(--primary-green);
+            border: 2px solid var(--light-green);
+        }
+
+        .category-front i {
+            font-size: 2.5rem;
+        }
+
+        /* Back Style */
+        .category-back {
+            background-color: var(--primary-green);
+            color: var(--white);
+            transform: rotateY(180deg);
+            border: 2px solid var(--primary-green);
+        }
+
+        .category-back span {
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 5px;
+            line-height: 1.2;
+        }
+
+        /* =========================================
+           7. ABOUT SECTION
+           ========================================= */
+        .about-section {
+            background-color: var(--light-green);
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            color: var(--dark-text);
+            margin-bottom: 2rem;
+        }
+
+        .stat-grid {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: var(--grey);
+            font-weight: 500;
+        }
+
+        /* =========================================
+           8. TEAM SECTION (REVISED - DARK GREEN BG)
+           ========================================= */
+        #team {
+            background-color: var(--bg-dark-team); /* Dark Green Background */
+            color: var(--white);
+        }
+
+        #team .section-header h2 {
+            color: var(--white);
+        }
+
+        #team .section-header .divider {
+            background-color: var(--white);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .team-card {
+            background: rgba(255, 255, 255, 0.05); /* Semi-transparent white */
+            backdrop-filter: blur(5px);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--secondary-green);
+        }
+
+        .team-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.5rem;
+            border: 4px solid var(--secondary-green);
+        }
+
+        .team-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .team-role {
+            color: var(--accent-green); /* Light green text for contrast */
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .team-bio {
+            font-size: 0.95rem;
+            color: #d1d5db; /* Light grey text */
+            line-height: 1.5;
+        }
+
+        /* =========================================
+           9. FOOTER
+           ========================================= */
+        footer {
+            background-color: var(--dark-text);
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary-green);
+            transform: translateY(-3px);
+        }
+
+        .footer-links {
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            margin: 0 1rem;
+            color: #ccc;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            text-decoration: underline;
+        }
+
+        .copyright {
+            color: #888;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* =========================================
+           10. RESPONSIVE DESIGN
+           ========================================= */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                gap: 1.5rem;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.05);
+                transform: translateY(-150%);
+                transition: transform 0.3s ease-in-out;
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .stat-grid {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .category-circle {
+                width: 100px;
+                height: 100px;
+            }
+        }
+
+        /* Animation Keyframes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-book-open"></i> Lumenia
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle Navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#shop">Shop</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Discover Your Next Favorite Book</h1>
+                <p>Unlimited Knowledge at Your Fingertips. Access thousands of titles across various genres and join our community of learners at Lumenia.</p>
+                <div class="hero-btns">
+                    <a href="#shop" class="btn">Start Reading Now</a>
+                    <a href="#about" class="btn btn-outline">Learn More</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shop / Collections Section -->
+        <section id="shop">
+            <div class="section-header">
+                <h2>Our Collections</h2>
+                <div class="divider"></div>
+                <p style="margin-top:10px; color:var(--grey);">Handpicked bestsellers just for you</p>
+            </div>
+            
+            <div class="shop-grid">
+                <!-- Book Card 1 -->
+                <div class="book-card">
+                    <img src="https://picsum.photos/seed/designbook1/300/450" alt="UI/UX Design Book Cover" class="book-image">
+                    <div class="book-info">
+                        <span class="book-tag">Technology</span>
+                        <h3 class="book-title">Modern UI/UX Principles</h3>
+                        <p class="book-author">By Sarah Jenkins</p>
+                        <div class="book-footer">
+                            <span class="price">$24.99</span>
+                            <a href="#" class="add-btn" aria-label="Add to cart"><i class="fas fa-plus"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book Card 2 -->
+                <div class="book-card">
+                    <img src="https://picsum.photos/seed/sciencebook2/300/450" alt="Science Book Cover" class="book-image">
+                    <div class="book-info">
+                        <span class="book-tag">Science</span>
+                        <h3 class="book-title">The Future of AI</h3>
+                        <p class="book-author">By Dr. Alan Grant</p>
+                        <div class="book-footer">
+                            <span class="price">$19.50</span>
+                            <a href="#" class="add-btn" aria-label="Add to cart"><i class="fas fa-plus"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book Card 3 -->
+                <div class="book-card">
+                    <img src="https://picsum.photos/seed/historybook3/300/450" alt="History Book Cover" class="book-image">
+                    <div class="book-info">
+                        <span class="book-tag">History</span>
+                        <h3 class="book-title">Ancient Civilizations</h3>
+                        <p class="book-author">By Emily Carter</p>
+                        <div class="book-footer">
+                            <span class="price">$22.00</span>
+                            <a href="#" class="add-btn" aria-label="Add to cart"><i class="fas fa-plus"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book Card 4 -->
+                <div class="book-card">
+                    <img src="https://picsum.photos/seed/fictionbook4/300/450" alt="Fiction Book Cover" class="book-image">
+                    <div class="book-info">
+                        <span class="book-tag">Fiction</span>
+                        <h3 class="book-title">The Green Valley</h3>
+                        <p class="book-author">By Mark Twain Jr.</p>
+                        <div class="book-footer">
+                            <span class="price">$15.99</span>
+                            <a href="#" class="add-btn" aria-label="Add to cart"><i class="fas fa-plus"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section (REVISED: Circular & Foldable) -->
+        <section id="categories" class="categories-section">
+            <div class="section-header">
+                <h2>Explore Categories</h2>
+                <div class="divider"></div>
+                <p style="margin-top:10px; color:var(--grey); font-size: 0.9rem;">Click the icons to reveal</p>
+            </div>
+            <div class="categories-container">
+                
+                <!-- Category 1: Fiction -->
+                <div class="category-circle">
+                    <div class="category-inner">
+                        <div class="category-front">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="category-back">
+                            <span>Fiction</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 2: Science -->
+                <div class="category-circle">
+                    <div class="category-inner">
+                        <div class="category-front">
+                            <i class="fas fa-atom"></i>
+                        </div>
+                        <div class="category-back">
+                            <span>Science</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 3: History -->
+                <div class="category-circle">
+                    <div class="category-inner">
+                        <div class="category-front">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <div class="category-back">
+                            <span>History</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 4: Technology -->
+                <div class="category-circle">
+                    <div class="category-inner">
+                        <div class="category-front">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <div class="category-back">
+                            <span>Technology</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 5: Biography -->
+                <div class="category-circle">
+                    <div class="category-inner">
+                        <div class="category-front">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="category-back">
+                            <span>Biography</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 6: Self-Help -->
+                <div class="category-circle">
+                    <div class="category-inner">
+                        <div class="category-front">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="category-back">
+                            <span>Self-Help</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="section-header">
+                <h2>About Lumenia</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="about-content">
+                <p class="about-text">
+                    At Lumenia, we believe that knowledge should be accessible to everyone, everywhere. 
+                    Our mission is to create a seamless platform where book lovers can discover, read, and connect. 
+                    We are committed to fostering a community of lifelong learners through curated collections and cutting-edge technology.
+                </p>
+                <div class="stat-grid">
+                    <div class="stat-item">
+                        <h3>10k+</h3>
+                        <p>Digital Books</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>5k+</h3>
+                        <p>Active Readers</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>24/7</h3>
+                        <p>Access</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section (REVISED: Dark Green Background) -->
+        <section id="team">
+            <div class="section-header">
+                <h2>Meet Our Team</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="team-grid">
+                <!-- Card 1: Founder -->
+                <div class="team-card">
+                    <img src="https://picsum.photos/seed/johndoe/150/150" alt="John Doe" class="team-img">
+                    <h3 class="team-name">Akmal Irsyad</h3>
+                    <p class="team-role">Founder & CEO</p>
+                    <p class="team-bio">Passionate about literature and technology, John founded Lumenia to democratize reading for the digital age.</p>
+                </div>
+
+                <!-- Card 2: Product Manager -->
+                <div class="team-card">
+                    <img src="https://picsum.photos/seed/janesmith/150/150" alt="Jane Smith" class="team-img">
+                    <h3 class="team-name">Rista Aneu</h3>
+                    <p class="team-role">Product Manager</p>
+                    <p class="team-bio">Jane ensures our user experience is intuitive and seamless, constantly gathering feedback to improve the library.</p>
+                </div>
+
+                <!-- Card 3: Developer -->
+                <div class="team-card">
+                    <img src="https://picsum.photos/seed/alexchen/150/150" alt="Alex Chen" class="team-img">
+                    <h3 class="team-name">M Rihenza Adam</h3>
+                    <p class="team-role">Lead Developer</p>
+                    <p class="team-bio">The architect behind our robust infrastructure, Alex keeps the platform fast, secure, and scalable.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-book-open"></i> Lumenia
+            </div>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Support</a>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Lumenia. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileBtn = document.querySelector('.mobile-menu-btn');
+            const navLinks = document.querySelector('.nav-links');
+            const links = document.querySelectorAll('.nav-links a');
+            const header = document.querySelector('#header');
+            
+            // REVISED: Category Interaction (Flip Effect)
+            const categoryCircles = document.querySelectorAll('.category-circle');
+
+            // Toggle Mobile Menu
+            mobileBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                // Toggle Icon between Bars and Times (Close)
+                const icon = mobileBtn.querySelector('i');
+                if (navLinks.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+
+            // Close Mobile Menu when a link is clicked
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    const icon = mobileBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                });
+            });
+
+            // Header Shadow on Scroll
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+                } else {
+                    header.style.boxShadow = '0 2px 8px rgba(0,0,0,0.05)';
+                }
+            });
+
+            // REVISED: Category Click Logic
+            categoryCircles.forEach(circle => {
+                circle.addEventListener('click', () => {
+                    // Remove active class from others if you want only one open at a time
+                    // categoryCircles.forEach(c => c !== circle && c.classList.remove('is-flipped'));
+                    
+                    // Toggle the flip class for the clicked circle
+                    circle.classList.toggle('is-flipped');
+                });
+            });
+
+            // Simple toast notification for "Add to Cart"
+            const addButtons = document.querySelectorAll('.add-btn');
+            addButtons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const originalHTML = btn.innerHTML;
+                    btn.innerHTML = '<i class="fas fa-check"></i>';
+                    btn.style.backgroundColor = 'var(--primary-green)';
+                    btn.style.color = 'white';
+                    
+                    setTimeout(() => {
+                        btn.innerHTML = originalHTML;
+                        btn.style.backgroundColor = '';
+                        btn.style.color = '';
+                    }, 1500);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
